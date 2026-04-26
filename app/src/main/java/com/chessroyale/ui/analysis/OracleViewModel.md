@@ -1,27 +1,27 @@
 # OracleViewModel.kt
 
-ViewModel для AI Oracle — параллельный анализ двумя движками с вердиктом о расхождении.
-Портирует `cross_eval()` из `backend/engine/alexander_wrapper.py`.
+ViewModel for AI Oracle — parallel analysis with two engines with a verdict on divergence.
+Ports `cross_eval()` from `backend/engine/alexander_wrapper.py`.
 
 ## OracleState
 
-| Поле | Описание |
+| Field | Description |
 |------|----------|
-| `fen` | Анализируемая позиция |
-| `alexanderScore` | Форматированная оценка Alexander |
-| `shashChessScore` | Форматированная оценка ShashChess |
-| `verdict` | Интерпретация расхождения (4 уровня) |
-| `bestMove` | Лучший ход по Alexander |
-| `isAnalyzing` | Флаг анализа |
+| `fen` | Analyzed position |
+| `alexanderScore` | Formatted Alexander evaluation |
+| `shashChessScore` | Formatted ShashChess evaluation |
+| `verdict` | Interpretation of divergence (4 levels) |
+| `bestMove` | Best move by Alexander |
+| `isAnalyzing` | Analysis flag |
 
 ## `consult(fen)`
 
-Два `async` параллельно:
+Two `async` in parallel:
 1. `senseiBridge.analyze(fen, depth=18)` → `alexScore` + `alexBest`
 2. `analysisBridge.analyze(fen, depth=22)` → `shashScore`
 
 ### `buildVerdict(diff)`
-| Diff | Вердикт |
+| Diff | Verdict |
 |------|---------|
 | `< 0.1` | "Engines agree" |
 | `< 0.5` | "Minor disagreement — positional nuance" |

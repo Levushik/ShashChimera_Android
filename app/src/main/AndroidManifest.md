@@ -1,27 +1,27 @@
 # AndroidManifest.xml
 
-Декларация компонентов и разрешений Android-приложения Chess Royale.
+Declaration of components and permissions for the Chess Royale Android application.
 
-## Разрешения
+## Permissions
 
-| Разрешение | Зачем |
+| Permission | Why |
 |-----------|-------|
-| `INTERNET` | FastAPI backend (профили, паззлы, импорт PGN) + скачивание NNUE |
-| `ACCESS_NETWORK_STATE` | Offline-first: проверяем сеть перед запросом к бэкенду |
-| `FOREGROUND_SERVICE` | Фоновый анализ (EngineService) если пользователь включил опцию |
-| `POST_NOTIFICATIONS` | Уведомление ForegroundService (Android 13+) |
+| `INTERNET` | FastAPI backend (profiles, puzzles, PGN import) + NNUE download |
+| `ACCESS_NETWORK_STATE` | Offline-first: check network before backend request |
+| `FOREGROUND_SERVICE` | Background analysis (EngineService) if user enabled the option |
+| `POST_NOTIFICATIONS` | ForegroundService notification (Android 13+) |
 
-## Компоненты
+## Components
 
 ### `ChessRoyaleApp`
-Application-класс. Точка инициализации Hilt DI и EngineBootstrapper.
+Application class. Initialization point for Hilt DI and EngineBootstrapper.
 
 ### `MainActivity`
-Единственная Activity. Хостит Navigation Component с 5 фрагментами (Play, Analysis, Sensei, Puzzles, Profile). `windowSoftInputMode=adjustResize` — клавиатура не перекрывает доску.
+The only Activity. Hosts Navigation Component with 5 fragments (Play, Analysis, Sensei, Puzzles, Profile). `windowSoftInputMode=adjustResize` — keyboard does not overlap the board.
 
 ### `EngineService`
-ForegroundService для фонового анализа. Запускается только если пользователь включил «Background Analysis» в настройках. `foregroundServiceType=dataSync` — категория для long-running вычислений без UI.
+ForegroundService for background analysis. Starts only if user enabled "Background Analysis" in settings. `foregroundServiceType=dataSync` — category for long-running computations without UI.
 
 ## android:hardwareAccelerated
 
-`true` — ускоряет отрисовку `ChessBoardView` (Canvas) и анимации (confetti, MotionLayout).
+`true` — accelerates rendering of `ChessBoardView` (Canvas) and animations (confetti, MotionLayout).

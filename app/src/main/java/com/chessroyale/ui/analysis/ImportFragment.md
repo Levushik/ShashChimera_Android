@@ -1,28 +1,28 @@
 # ImportFragment.kt + ImportViewModel.kt
 
-Импорт партии в формате PGN. Парсит ходы → отображает финальную позицию на доске.
+Importing a game in PGN format. Parses moves → displays the final position on the board.
 
 ## ImportState
 
-| Поле | Описание |
+| Field | Description |
 |------|----------|
-| `fen` | Позиция после последнего хода |
+| `fen` | Position after the last move |
 | `statusText` | "Paste PGN…" / "Imported N moves" / "Error: …" |
-| `isProcessing` | Флаг парсинга |
-| `moveCount` | Число распознанных ходов |
+| `isProcessing` | Parsing flag |
+| `moveCount` | Number of recognized moves |
 
 ## Fragment Binding
 
-- `etPgn` — многострочный EditText для PGN
-- `btnImport` — запуск парсинга; disabled при `isProcessing`
-- `btnClear` — очистить поле + сброс состояния
-- `chessBoardView` — итоговая позиция
-- `tvStatus` — статус операции
+- `etPgn` — multiline EditText for PGN
+- `btnImport` — start parsing; disabled when `isProcessing`
+- `btnClear` — clear field + reset state
+- `chessBoardView` — final position
+- `tvStatus` — operation status
 
 ## ViewModel: `importPgn(pgn)`
 
-1. Убирает заголовки `[...]`, комментарии `{...}`, NAG `$N`, номера ходов.
-2. Для каждого SAN-токена: `board.legalMoves().firstOrNull { sanMove == token }` → `board.doMove(move)`.
+1. Removes headers `[...]`, comments `{...}`, NAG `$N`, move numbers.
+2. For each SAN token: `board.legalMoves().firstOrNull { sanMove == token }` → `board.doMove(move)`.
 3. `fen = board.fen`, `moveCount = count`.
 
-Использует `chesslib Board` + `sanMove()`. Ошибки парсинга отдельных ходов игнорируются (пропуск).
+Uses `chesslib Board` + `sanMove()`. Parsing errors of individual moves are ignored (skip).

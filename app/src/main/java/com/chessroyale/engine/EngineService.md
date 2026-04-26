@@ -1,39 +1,39 @@
 # EngineService.kt
 
-ForegroundService для удержания движков живыми когда приложение в фоне. Запускается **только** если пользователь включил «Background Analysis» в настройках.
+ForegroundService to keep engines alive when app is in background. Starts **only** if user enabled "Background Analysis" in settings.
 
 ## Class `EngineService`
 
-`@AndroidEntryPoint` — Hilt инжектирует `DualEngineController`.
+`@AndroidEntryPoint` — Hilt injects `DualEngineController`.
 
 ---
 
 ### `onStartCommand(intent, flags, startId)`
-- Если `action == ACTION_STOP` → `stopSelf()`
-- Иначе → `startForeground(NOTIF_ID, notification)` + `START_STICKY`
+- If `action == ACTION_STOP` → `stopSelf()`
+- Else → `startForeground(NOTIF_ID, notification)` + `START_STICKY`
 
-Движки **не запускает** — они уже запущены через `DualEngineController.initialize()` в `Application.onCreate()`. Service только предотвращает kill процесса Android'ом.
+Engines **does not start** — they are already started via `DualEngineController.initialize()` in `Application.onCreate()`. Service only prevents Android from killing the process.
 
 ### `onDestroy()`
-Вызывает `dualEngine.pause()` — останавливает расчёт, но не убивает процессы движков.
+Calls `dualEngine.pause()` — stops calculation, but does not kill engine processes.
 
 ### `buildNotification(text) → Notification`
-Persistent notification с кнопкой «Стоп» (PendingIntent → `ACTION_STOP`).
-Тап на уведомление → открывает `MainActivity`.
+Persistent notification with "Stop" button (PendingIntent → `ACTION_STOP`).
+Tap on notification → opens `MainActivity`.
 
 ### `createNotificationChannel()`
-Создаёт канал `"engine_channel"` с `IMPORTANCE_LOW` (нет звука). Обязательно для Android 8.0+.
+Creates channel `"engine_channel"` with `IMPORTANCE_LOW` (no sound). Mandatory for Android 8.0+.
 
 ---
 
-## Когда НЕ использовать Service
+## When NOT to use Service
 
-В обычном режиме (фоновый анализ выключен) — движки управляются через `DualEngineController` напрямую из Activity lifecycle (`onPause` → `pause()`, `onResume` → `resume()`). Service не нужен и не запускается.
+In normal mode (background analysis disabled) — engines managed via `DualEngineController` directly from Activity lifecycle (`onPause` → `pause()`, `onResume` → `resume()`). Service not needed and not started.
 
-## Константы
+## Constants
 
-| Константа | Значение | Назначение |
+| Constant | Value | Purpose |
 |-----------|---------|-----------|
-| `NOTIF_ID` | 1001 | ID уведомления ForegroundService |
+| `NOTIF_ID` | 1001 | ID of ForegroundService notification |
 | `CHANNEL_ID` | `"engine_channel"` | NotificationChannel ID |
-| `ACTION_STOP` | `"...STOP"` | Intent action для остановки Service |
+| `ACTION_STOP` | `"...STOP"` | Intent action to stop Service |

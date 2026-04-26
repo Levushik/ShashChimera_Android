@@ -1,52 +1,52 @@
 # UCIBridge.kt
 
-Высокоуровневый фасад над `EngineManager`. Скрывает UCI-детали, предоставляет методы уровня задач (analyze, getMove, hint). Портирует логику из `backend/engine/alexander_wrapper.py`.
+High-level facade over `EngineManager`. Hides UCI details, provides task-level methods (analyze, getMove, hint). Ports logic from `backend/engine/alexander_wrapper.py`.
 
 ## Class `UCIBridge`
 
-Принимает `EngineManager` в конструктор. Создаётся в `DualEngineController`.
+Takes `EngineManager` in constructor. Created in `DualEngineController`.
 
 ---
 
-### Потоки данных
+### Data flows
 
 #### `analysisFlow: Flow<UCIParser.InfoLine>`
-Проброс `manager.infoFlow`. Все info-строки во время расчёта.
+Passes through `manager.infoFlow`. All info lines during calculation.
 
 #### `bestMoveFlow: Flow<UCIParser.BestMove>`
-Проброс `manager.bestMoveFlow`. Один элемент после каждого `go`.
+Passes through `manager.bestMoveFlow`. One element after each `go`.
 
 #### `topLineFlow: Flow<UCIParser.InfoLine>`
-Фильтр `analysisFlow` по `multipv == 1` — только основная линия. Для отображения текущего лучшего хода в UI.
+Filter `analysisFlow` by `multipv == 1` — only main line. For displaying current best move in UI.
 
 ---
 
 ### `analyze(fen, depth)`
-Запускает расчёт на глубину `depth`. Результаты — в `analysisFlow`/`bestMoveFlow`.
+Starts calculation at depth `depth`. Results — in `analysisFlow`/`bestMoveFlow`.
 
 ### `analyzeMultiPV(fen, depth, lines)`
-Устанавливает `setoption MultiPV N`, затем `go depth`. Используется в `AnalysisFragment` для показа нескольких линий.
+Sets `setoption MultiPV N`, then `go depth`. Used in `AnalysisFragment` for showing multiple lines.
 
 ### `getMove(fen, movetime)`
-Расчёт за ограниченное время (мс). Для игрового режима — противник думает N секунд.
+Calculation for limited time (ms). For game mode — opponent thinks N seconds.
 
 ### `getSenseiMove(fen, difficulty)`
-Портирует `guided_move()` из `alexander_wrapper.py`.
-Маппинг difficulty → `DifficultyParams(depth, skillLevel)` через `DIFFICULTY_MAP`.
-Устанавливает `Skill Level` и запускает `go depth`.
+Ports `guided_move()` from `alexander_wrapper.py`.
+Mapping difficulty → `DifficultyParams(depth, skillLevel)` via `DIFFICULTY_MAP`.
+Sets `Skill Level` and runs `go depth`.
 
 ### `stopAnalysis()`
-Проброс `manager.stop()`.
+Passes through `manager.stop()`.
 
 ### `setAvatar(avatarFileName)`
-`setoption Avatar File value {path}` — меняет личность Alexander (файл `.avt`).
+`setoption Avatar File value {path}` — changes Alexander personality (`.avt` file).
 
 ---
 
 ### `DIFFICULTY_MAP`
-Таблица сложности — идентична `backend/engine/alexander_wrapper.py`:
+Difficulty table — identical to `backend/engine/alexander_wrapper.py`:
 
-| Уровень | depth | skillLevel |
+| Level | depth | skillLevel |
 |---------|-------|-----------|
 | beginner | 5 | 3 |
 | easy | 8 | 6 |

@@ -1,17 +1,17 @@
 # EngineSettingsStore.kt
 
-Singleton-хранилище UCI-опций для Alexander и ShashChess. Бэкенд — SharedPreferences.
+Singleton storage for UCI options for Alexander and ShashChess. Backend — SharedPreferences.
 
 ## Class `EngineSettingsStore`
 
-Hilt `@Singleton`, инжектируется в `EngineManager`.
+Hilt `@Singleton`, injected into `EngineManager`.
 
-### Формат ключей
-`"{engineId}__{optionName}"` — например `"alexander__Hash"`, `"shashchess__Threads"`.
+### Key format
+`"{engineId}__{optionName}"` — for example `"alexander__Hash"`, `"shashchess__Threads"`.
 
-### Значения по умолчанию
+### Default values
 
-| Движок | Опция | Дефолт |
+| Engine | Option | Default |
 |--------|-------|--------|
 | alexander | Hash | 64 |
 | alexander | Threads | 2 |
@@ -26,17 +26,17 @@ Hilt `@Singleton`, инжектируется в `EngineManager`.
 ---
 
 ### `set(engineId, key, value)`
-Сохраняет значение UCI-опции. Вызывается из UI настроек и применяется к живому движку через `setoption`.
+Saves UCI option value. Called from UI settings and applied to live engine via `setoption`.
 
 ### `get(engineId, key) → String`
-Читает значение. Если в SharedPreferences нет — возвращает дефолт из `defaults`. Никогда не возвращает `null`.
+Reads value. If not in SharedPreferences — returns default from `defaults`. Never returns `null`.
 
 ### `getAll(engineId) → Map<String, String>`
-Возвращает все опции движка: дефолты перезаписываются сохранёнными значениями.
-Используется в `EngineManager.startup()` для массовой отправки `setoption`.
+Returns all engine options: defaults overwritten by saved values.
+Used in `EngineManager.startup()` for bulk `setoption` sending.
 
 ### `reset(engineId)`
-Удаляет все ключи движка из SharedPreferences → при следующем `getAll()` вернутся дефолты.
+Deletes all engine keys from SharedPreferences → on next `getAll()` returns defaults.
 
 ### `assetVersion: String`
-Версия извлечённых ассетов (бинари, NNUE, аватары). `EngineBootstrapper` сравнивает с константой `CURRENT_VERSION` — если отличается, перезаписывает файлы.
+Version of extracted assets (binaries, NNUE, avatars). `EngineBootstrapper` compares with constant `CURRENT_VERSION` — if differs, overwrites files.

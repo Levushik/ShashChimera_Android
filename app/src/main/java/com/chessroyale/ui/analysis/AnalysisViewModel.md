@@ -1,30 +1,30 @@
 # AnalysisViewModel.kt
 
-ViewModel для анализа позиции через ShashChess (высокоточный движок).
+ViewModel for position analysis via ShashChess (high-precision engine).
 
 ## AnalysisState
 
-| Поле | Описание |
+| Field | Description |
 |------|----------|
-| `depth` | Достигнутая глубина |
-| `scoreText` | Форматированная оценка (`"+1.20"` / `"M3"`) |
-| `bestMove` | Лучший ход |
-| `pvText` | Главный вариант (PV) |
+| `depth` | Achieved depth |
+| `scoreText` | Formatted evaluation (`"+1.20"` / `"M3"`) |
+| `bestMove` | Best move |
+| `pvText` | Main variation (PV) |
 
-## Методы
+## Methods
 
 ### `analyze(fen, depth=25)`
-`analysisBridge.analyze(fen, depth)` → подписывается на `infoFlow` (обновления в реальном времени) и `bestMoveFlow` (финальный ход).
+`analysisBridge.analyze(fen, depth)` → subscribes to `infoFlow` (real-time updates) and `bestMoveFlow` (final move).
 
 ### `onBoardMove(from, to)`
-Обновляет внутреннюю `Board`, сохраняет `currentFen`.
+Updates internal `Board`, saves `currentFen`.
 
 ### `stop()`
-`analysisBridge.stopSearch()` — останавливает текущий анализ.
+`analysisBridge.stopSearch()` — stops current analysis.
 
 ### `formatScore(score)`
 `UCIParser.Score.Cp` → `"+1.20"`, `Score.Mate` → `"M3"` / `"-M2"`.
 
-## Движок
+## Engine
 
-`analysisBridge` (ShashChess, depth=25 по умолчанию).
+`analysisBridge` (ShashChess, depth=25 by default).

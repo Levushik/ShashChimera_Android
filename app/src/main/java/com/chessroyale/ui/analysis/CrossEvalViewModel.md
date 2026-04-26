@@ -1,25 +1,25 @@
 # CrossEvalViewModel.kt
 
-ViewModel для кросс-оценки позиции двумя движками параллельно.
+ViewModel for cross-evaluation of position with two engines in parallel.
 
 ## CrossEvalState
 
-| Поле | Описание |
+| Field | Description |
 |------|----------|
-| `fen` | Анализируемая позиция |
-| `alexanderScore` | Оценка Alexander |
-| `shashChessScore` | Оценка ShashChess |
-| `diff` | Разница оценок |
-| `isAnalyzing` | Флаг анализа |
+| `fen` | Analyzed position |
+| `alexanderScore` | Alexander evaluation |
+| `shashChessScore` | ShashChess evaluation |
+| `diff` | Difference in evaluations |
+| `isAnalyzing` | Analysis flag |
 
-## Методы
+## Methods
 
 ### `evaluate(fen)`
-Два параллельных `launch`:
+Two parallel `launch`:
 - `senseiBridge.analyze(fen, depth=18)` → `alexanderScore`
 - `analysisBridge.analyze(fen, depth=22)` → `shashChessScore`
 
-После обоих: `diff = abs(alex - shash)`, обновляет `_crossEvalState`.
+After both: `diff = abs(alex - shash)`, updates `_crossEvalState`.
 
 ### `updateState()`
-Вызывается когда оба результата готовы (через `CompletableDeferred` или счётчик).
+Called when both results are ready (via `CompletableDeferred` or counter).

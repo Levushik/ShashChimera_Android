@@ -1,15 +1,15 @@
 # CrossEvalFragment.kt + CrossEvalViewModel.kt
 
-Сравнение оценки Alexander (сенсей) vs ShashChess (анализ) на одной позиции.
+Comparison of Alexander evaluation (sensei) vs ShashChess (analysis) on one position.
 
 ## CrossEvalViewModel
 
 ### `evaluate(fen)`
-Запускает оба движка параллельно на глубину 18. Собирает по одной `InfoLine` от каждого, считает `diff = alexander - shashchess`.
+Runs both engines in parallel at depth 18. Collects one `InfoLine` from each, calculates `diff = alexander - shashchess`.
 
 ### `CrossEvalState`
-`alexanderScore`, `shashchessScore` (строка "0.42" или "…"), `diff` (дельта).
+`alexanderScore`, `shashchessScore` (string "0.42" or "…"), `diff` (delta).
 
 ## CrossEvalFragment
 `btnEval` → `viewModel.evaluate(fen)`.
-Два `TextView` показывают оценки движков, третий — разницу.
+Two `TextView` show engine evaluations, third — difference.

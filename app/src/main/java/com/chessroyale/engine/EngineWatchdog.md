@@ -1,39 +1,39 @@
 # EngineWatchdog.kt
 
-Детектор зависания движка по таймауту вывода. Не зависит от EngineManager — чистый класс.
+Engine hang detector by output timeout. Independent of EngineManager — pure class.
 
 ## Class `EngineWatchdog`
 
-Один экземпляр на движок. Создаётся внутри `EngineManager`.
+One instance per engine. Created inside `EngineManager`.
 
-### Конструктор
-| Параметр | Тип | Описание |
+### Constructor
+| Parameter | Type | Description |
 |----------|-----|---------|
-| `engineId` | `String` | Для логов |
-| `timeoutMs` | `Long` | Молчание > N мс → зависание. Дефолт: 30 000 |
-| `onHang` | `suspend () -> Unit` | Callback при зависании (обычно `restartEngine()`) |
+| `engineId` | `String` | For logs |
+| `timeoutMs` | `Long` | Silence > N ms → hang. Default: 30,000 |
+| `onHang` | `suspend () -> Unit` | Callback on hang (usually `restartEngine()`) |
 
 ---
 
 ### `start(scope)`
-Запускает корутину на `Dispatchers.IO`. Каждые 5 сек проверяет `System.currentTimeMillis() - lastOutputTime`. Если > `timeoutMs` → вызывает `onHang()` и останавливается.
+Starts coroutine on `Dispatchers.IO`. Every 5 sec checks `System.currentTimeMillis() - lastOutputTime`. If > `timeoutMs` → calls `onHang()` and stops.
 
-Вызывать **после** успешного `readyok` — не раньше. Во время handshake движок может молчать.
+Call **after** successful `readyok` — not earlier. During handshake engine may be silent.
 
 ### `reset()`
-Обновляет `lastOutputTime`. Вызывается в `UCIBridge` при каждой полученной строке.
-`@Volatile` — безопасен из нескольких потоков.
+Updates `lastOutputTime`. Called in `UCIBridge` on each received line.
+`@Volatile` — safe from multiple threads.
 
 ### `stop()`
-Отменяет корутину, выставляет `active = false`. Вызывается при штатном `EngineManager.shutdown()` чтобы watchdog не запустил перезапуск уже остановленного движка.
+Cancels coroutine, sets `active = false`. Called on normal `EngineManager.shutdown()` so watchdog doesn't restart already stopped engine.
 
-## Логика детектирования
+## Detection logic
 
 ```
-каждые 5 сек:
-  если active && (now - lastOutputTime) > 30_000:
+every 5 sec:
+  if active && (now - lastOutputTime) > 30_000:
     → Log.w "Hang detected"
-    → active = false (предотвращает повторный вызов)
+    → active = false (prevents repeated call)
     → onHang()
     → break
 ```

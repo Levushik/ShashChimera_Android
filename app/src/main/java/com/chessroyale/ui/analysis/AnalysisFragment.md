@@ -1,27 +1,27 @@
 # AnalysisFragment.kt + AnalysisViewModel.kt
 
-Анализ произвольной позиции через ShashChess.
+Analysis of arbitrary position via ShashChess.
 
 ## AnalysisFragment
 
-`btnAnalyze` → берёт FEN из `etFen` (или стартовую позицию) → `viewModel.analyze(fen)` + `chessBoardView.setPosition(fen)`.
-`chessBoardView.onMoveSelected` → `viewModel.onBoardMove()` → обновляет `etFen` текущим FEN.
-Подписка на `analysisState` → обновляет `tvDepth`, `tvScore`, `tvBestMove`, `tvPv`.
+`btnAnalyze` → takes FEN from `etFen` (or starting position) → `viewModel.analyze(fen)` + `chessBoardView.setPosition(fen)`.
+`chessBoardView.onMoveSelected` → `viewModel.onBoardMove()` → updates `etFen` with current FEN.
+Subscription to `analysisState` → updates `tvDepth`, `tvScore`, `tvBestMove`, `tvPv`.
 `btnStop` → `viewModel.stop()`.
 
 ## AnalysisViewModel
 
 ### `analyze(fen)`
-1. Параллельно подписывается на `analysisFlow` (обновляет UI при каждой info-строке) и `bestMoveFlow.take(1)`
-2. Вызывает `analysisBridge.analyze(fen, depth=25)` — ShashChess
+1. Subscribes in parallel to `analysisFlow` (updates UI on each info-line) and `bestMoveFlow.take(1)`
+2. Calls `analysisBridge.analyze(fen, depth=25)` — ShashChess
 
 ### `AnalysisState`
-| Поле | Описание |
+| Field | Description |
 |------|---------|
-| `depth` | Текущая глубина |
-| `scoreText` | "0.42" или "M5" |
-| `bestMove` | UCI ход после bestmove |
-| `pvText` | Первые 8 ходов PV через пробел |
+| `depth` | Current depth |
+| `scoreText` | "0.42" or "M5" |
+| `bestMove` | UCI move after bestmove |
+| `pvText` | First 8 moves of PV separated by space |
 
 ### `formatScore(score)`
-`Score.Cp` → делит на 100 → "0.42". `Score.Mate` → "M5".
+`Score.Cp` → divides by 100 → "0.42". `Score.Mate` → "M5".

@@ -1,39 +1,39 @@
 # EngineErrorHandler.kt
 
-Классификация ошибок движка и стратегии восстановления. Stateless object.
+Classification of engine errors and recovery strategies. Stateless object.
 
 ## Object `EngineErrorHandler`
 
 ### Sealed class `EngineError`
 
-| Тип | Поля | Когда возникает |
+| Type | Fields | When occurs |
 |-----|------|----------------|
-| `BinaryNotFound` | `path` | Файл не найден в filesDir |
-| `NotExecutable` | `path` | Нет бита +x (забыли setExecutable) |
-| `ProcessCrash` | `exitCode` | `process.exitValue()` вернул ненулевой код |
-| `Hang` | `silentMs` | Watchdog сработал по таймауту |
-| `PipeBroken` | `cause: IOException` | Запись в stdin упала |
-| `ProtocolError` | `unexpectedLine` | Движок ответил не UCI-строкой |
-| `StartupTimeout` | `command` | `uci` или `isready` не получили ответ за 10 сек |
-| `OutOfMemory` | `message` | OOM при запуске (слишком большой Hash) |
+| `BinaryNotFound` | `path` | File not found in filesDir |
+| `NotExecutable` | `path` | No +x bit (forgot setExecutable) |
+| `ProcessCrash` | `exitCode` | `process.exitValue()` returned non-zero code |
+| `Hang` | `silentMs` | Watchdog triggered by timeout |
+| `PipeBroken` | `cause: IOException` | Writing to stdin failed |
+| `ProtocolError` | `unexpectedLine` | Engine responded with non-UCI string |
+| `StartupTimeout` | `command` | `uci` or `isready` didn't get response in 10 sec |
+| `OutOfMemory` | `message` | OOM on startup (too big Hash) |
 
 ### Sealed class `Recovery`
 
-| Тип | Действие |
+| Type | Action |
 |-----|---------|
-| `Retry(attempts, delayMs, userMessage)` | Перезапустить движок N раз с задержкой |
-| `Degrade(userMessage, action)` | Снизить параметры и продолжить |
-| `Fatal(userMessage)` | Показать ошибку пользователю, остановиться |
+| `Retry(attempts, delayMs, userMessage)` | Restart engine N times with delay |
+| `Degrade(userMessage, action)` | Reduce parameters and continue |
+| `Fatal(userMessage)` | Show error to user, stop |
 
 ---
 
 ### `handle(error) → Recovery`
-Маппинг ошибки → стратегия восстановления:
-- `BinaryNotFound`, `NotExecutable`, `ProtocolError` → `Fatal` (не исправить без переустановки)
+Mapping error → recovery strategy:
+- `BinaryNotFound`, `NotExecutable`, `ProtocolError` → `Fatal` (cannot fix without reinstall)
 - `ProcessCrash`, `Hang`, `PipeBroken`, `StartupTimeout` → `Retry`
-- `OutOfMemory` → `Degrade` (уменьшить Hash)
+- `OutOfMemory` → `Degrade` (reduce Hash)
 
 ### `validate(path) → EngineError?`
-Предстартовая проверка: файл существует, исполняемый, не пустой.
-Вызывать в `EngineManager.startup()` до `ProcessBuilder.start()`.
-Возвращает `null` если всё ок.
+Pre-start check: file exists, executable, not empty.
+Call in `EngineManager.startup()` before `ProcessBuilder.start()`.
+Returns `null` if all ok.

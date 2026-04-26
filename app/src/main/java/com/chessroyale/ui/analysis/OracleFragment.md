@@ -1,30 +1,30 @@
 # OracleFragment.kt + OracleViewModel.kt
 
-AI Oracle — параллельный анализ позиции двумя движками с вердиктом о расхождении оценок.
-Портирует `cross_eval()` из `backend/engine/alexander_wrapper.py`.
+AI Oracle — parallel analysis of position with two engines with verdict on evaluation divergence.
+Ports `cross_eval()` from `backend/engine/alexander_wrapper.py`.
 
 ## OracleState
 
-| Поле | Описание |
+| Field | Description |
 |------|----------|
-| `fen` | Анализируемая позиция |
-| `alexanderScore` | Оценка Alexander (формат: `"+1.20"`) |
-| `shashChessScore` | Оценка ShashChess |
-| `verdict` | Интерпретация расхождения |
-| `bestMove` | Лучший ход по Alexander |
-| `isAnalyzing` | Флаг анализа (ProgressBar) |
+| `fen` | Analyzed position |
+| `alexanderScore` | Alexander evaluation (format: `"+1.20"`) |
+| `shashChessScore` | ShashChess evaluation |
+| `verdict` | Interpretation of divergence |
+| `bestMove` | Best move by Alexander |
+| `isAnalyzing` | Analysis flag (ProgressBar) |
 
 ## Fragment Binding
 
-- `etFen` — ввод FEN
+- `etFen` — FEN input
 - `btnAsk` → `viewModel.consult(fen)`
-- `chessBoardView` — отображение позиции
+- `chessBoardView` — position display
 - `tvAlexScore`, `tvShashScore`, `tvVerdict`, `tvBestMove`
-- `progressOracle` — `VISIBLE` при `isAnalyzing`
+- `progressOracle` — `VISIBLE` when `isAnalyzing`
 
 ## ViewModel: `consult(fen)`
 
-Два `async` блока параллельно:
+Two `async` blocks in parallel:
 1. `senseiBridge.analyze(fen, depth=18)` → `alexScore + alexBest`
 2. `analysisBridge.analyze(fen, depth=22)` → `shashScore`
 

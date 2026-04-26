@@ -1,10 +1,10 @@
 # EngineManager.kt
 
-Управляет одним UCI-процессом движка: жизненный цикл, handshake, отправка команд, получение результатов.
+Manages one UCI engine process: lifecycle, handshake, sending commands, receiving results.
 
 ## Class `EngineManager`
 
-Один экземпляр на движок. Создаётся через `DualEngineController` (Hilt).
+One instance per engine. Created via `DualEngineController` (Hilt).
 
 ### State machine
 
@@ -14,62 +14,62 @@ Idle → Starting → Ready → Searching → Stopping → Stopped
                    ↗ (auto-restart, max 3)   Error
 ```
 
-| Состояние | Описание |
+| State | Description |
 |-----------|---------|
-| `Idle` | Процесс не запущен |
-| `Starting` | `ProcessBuilder` запущен, ждём `uciok` + `readyok` |
-| `Ready` | Handshake завершён, принимает команды |
-| `Searching` | Отправлен `go`, ждём `bestmove` |
-| `Stopping` | Отправлен `quit`, ждём завершения процесса |
-| `Stopped` | Процесс завершён штатно |
-| `Error(reason)` | Краш / таймаут / broken pipe |
+| `Idle` | Process not started |
+| `Starting` | `ProcessBuilder` started, waiting for `uciok` + `readyok` |
+| `Ready` | Handshake completed, accepts commands |
+| `Searching` | Sent `go`, waiting for `bestmove` |
+| `Stopping` | Sent `quit`, waiting for process completion |
+| `Stopped` | Process completed normally |
+| `Error(reason)` | Crash / timeout / broken pipe |
 
 ---
 
-### Потоки данных
+### Data flows
 
 #### `infoFlow: Flow<UCIParser.InfoLine>`
-Непрерывный поток info-строк во время расчёта. Подписываться в ViewModel для отображения глубины/оценки/PV в реальном времени.
+Continuous stream of info lines during calculation. Subscribe in ViewModel to display depth/evaluation/PV in real time.
 
 #### `bestMoveFlow: Flow<UCIParser.BestMove>`
-Эмиттит ровно одно значение после каждого `go depth N` — лучший ход движка.
+Emits exactly one value after each `go depth N` — engine's best move.
 
-Оба Flow питаются из `outputChannel: Channel<String>(200)` — буфер на 200 строк.
+Both Flow fed from `outputChannel: Channel<String>(200)` — buffer of 200 lines.
 
 ---
 
 ### `startup()`
-1. Валидация бинаря через `EngineErrorHandler.validate()`
+1. Binary validation via `EngineErrorHandler.validate()`
 2. `ProcessBuilder(enginePath).redirectErrorStream(true).start()`
-3. Запуск корутин: `readStdout()`, `watchExit()`
-4. UCI handshake: `uci` → await `uciok` (10 сек)
-5. Массовая отправка `setoption` из `EngineSettingsStore.getAll()`
-6. `isready` → await `readyok` (5 сек)
+3. Start coroutines: `readStdout()`, `watchExit()`
+4. UCI handshake: `uci` → await `uciok` (10 sec)
+5. Bulk send `setoption` from `EngineSettingsStore.getAll()`
+6. `isready` → await `readyok` (5 sec)
 7. `watchdog.start()`, `restartAttempts = 0`, `_state = Ready`
 
 ### `sendGo(fen, depth, movetime, skillLevel)`
-Требует `state == Ready`. Отправляет `position fen {fen}`, затем `go depth N` или `go movetime N`. Опционально — `setoption name Skill Level value N` (только Alexander).
+Requires `state == Ready`. Sends `position fen {fen}`, then `go depth N` or `go movetime N`. Optionally — `setoption name Skill Level value N` (Alexander only).
 
 ### `stop()`
-Отправляет `stop` — прерывает расчёт. Движок вернёт `bestmove` с лучшим найденным ходом на текущий момент.
+Sends `stop` — interrupts calculation. Engine will return `bestmove` with best found move at current moment.
 
 ### `applyOption(name, value)`
-Сохраняет в `EngineSettingsStore` и немедленно отправляет `setoption` живому движку. Вызывается из Settings UI.
+Saves in `EngineSettingsStore` and immediately sends `setoption` to live engine. Called from Settings UI.
 
 ### `shutdown()`
-`stop` → `quit` → ждём 250 мс → `destroyForcibly()`. Cancels scope + закрывает `outputChannel`.
+`stop` → `quit` → wait 250 ms → `destroyForcibly()`. Cancels scope + closes `outputChannel`.
 
 ### `handleError(error)` (private)
-Получает `Recovery` от `EngineErrorHandler`. `Retry` → перезапуск с задержкой (макс 3 попытки). `Fatal` → `state = Error`. `Degrade` → применяет fallback-действие.
+Receives `Recovery` from `EngineErrorHandler`. `Retry` → restart with delay (max 3 attempts). `Fatal` → `state = Error`. `Degrade` → applies fallback action.
 
 ### `awaitLine(predicate, timeoutMs, command)` (private)
-Читает из `outputChannel` до тех пор, пока строка не пройдёт предикат (`isUciOk`, `isReadyOk`). `withTimeout` бросает исключение при таймауте.
+Reads from `outputChannel` until line passes predicate (`isUciOk`, `isReadyOk`). `withTimeout` throws exception on timeout.
 
-## Потоки (threading)
+## Threads (threading)
 
-| Корутина | Dispatcher | Назначение |
+| Coroutine | Dispatcher | Purpose |
 |---------|------------|-----------|
-| `readStdout` | `Dispatchers.IO` | Блокирующий `readLine()` из stdout |
-| `watchExit` | `Dispatchers.IO` | `process.waitFor()` — ждёт завершения |
-| `watchdog` | `Dispatchers.IO` | Таймер проверки активности |
-| `infoFlow` / `bestMoveFlow` | `Dispatchers.Default` | Парсинг строк |
+| `readStdout` | `Dispatchers.IO` | Blocking `readLine()` from stdout |
+| `watchExit` | `Dispatchers.IO` | `process.waitFor()` — waits for completion |
+| `watchdog` | `Dispatchers.IO` | Activity check timer |
+| `infoFlow` / `bestMoveFlow` | `Dispatchers.Default` | String parsing |

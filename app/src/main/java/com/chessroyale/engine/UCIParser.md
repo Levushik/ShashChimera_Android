@@ -1,53 +1,53 @@
 # UCIParser.kt
 
-Чистый парсер строк UCI-протокола. Без состояния — только статические методы.
+Pure parser for UCI protocol strings. Stateless — only static methods.
 
 ## Object `UCIParser`
 
-### Типы данных
+### Data types
 
 #### `Score`
-Sealed class: `Score.Cp(centipawns: Int)` или `Score.Mate(movesTo: Int)`.
-- `Cp` — обычная оценка в сантипешках (100 = 1 пешка)
-- `Mate` — мат в N ходов; отрицательное N = нас матуют
+Sealed class: `Score.Cp(centipawns: Int)` or `Score.Mate(movesTo: Int)`.
+- `Cp` — regular evaluation in centipawns (100 = 1 pawn)
+- `Mate` — mate in N moves; negative N = we are mated
 
 #### `InfoLine`
-Структура результата парсинга `info`-строки.
+Structure of parsing result of `info` line.
 
-| Поле | Тип | Описание |
+| Field | Type | Description |
 |------|-----|---------|
-| `depth` | `Int` | Глубина расчёта |
+| `depth` | `Int` | Calculation depth |
 | `seldepth` | `Int?` | Selective depth |
-| `score` | `Score` | Оценка позиции |
-| `nodes` | `Long` | Рассчитанных узлов |
-| `nps` | `Long?` | Узлов в секунду |
-| `pv` | `List<String>` | Главная вариация (UCI-ходы) |
-| `multipv` | `Int` | Номер линии (MultiPV режим) |
-| `wdl` | `Triple?` | Win/Draw/Loss в промилле |
+| `score` | `Score` | Position evaluation |
+| `nodes` | `Long` | Calculated nodes |
+| `nps` | `Long?` | Nodes per second |
+| `pv` | `List<String>` | Main variation (UCI moves) |
+| `multipv` | `Int` | Line number (MultiPV mode) |
+| `wdl` | `Triple?` | Win/Draw/Loss in permille |
 
 #### `BestMove`
-`move: String` + `ponder: String?` — лучший ход и ход для обдумывания.
+`move: String` + `ponder: String?` — best move and ponder move.
 
 #### `UCIOption`
-Описание UCI-опции движка (name, type, default, min, max, vars). Строится при handshake.
+Description of UCI option of engine (name, type, default, min, max, vars). Built during handshake.
 
 ---
 
 ### `parseInfo(line) → InfoLine?`
-Разбирает строку `info depth N score cp N pv ...`.
-Токенизирует по пробелу, читает последовательно. `pv` — всё до конца строки.
-Возвращает `null` если `depth == 0` или нет поля `score`.
+Parses line `info depth N score cp N pv ...`.
+Tokenizes by space, reads sequentially. `pv` — everything to end of line.
+Returns `null` if `depth == 0` or no `score` field.
 
 ### `parseBestMove(line) → BestMove?`
-Разбирает `bestmove e2e4 ponder e7e5`.
-Возвращает `null` если ход `(none)` (движок не нашёл ход — позиция мат/пат).
+Parses `bestmove e2e4 ponder e7e5`.
+Returns `null` if move `(none)` (engine didn't find move — position is mate/stalemate).
 
 ### `parseOption(line) → UCIOption?`
-Разбирает `option name Hash type spin default 16 min 1 max 512`.
-Используется при UCI handshake для построения UI настроек движка.
+Parses `option name Hash type spin default 16 min 1 max 512`.
+Used during UCI handshake to build engine settings UI.
 
-### Предикаты
-- `isUciOk(line)` — строка == `"uciok"`
-- `isReadyOk(line)` — строка == `"readyok"`
-- `isBestMove(line)` — строка начинается с `"bestmove"`
-- `isInfo(line)` — строка начинается с `"info"` и содержит `depth` и `score`
+### Predicates
+- `isUciOk(line)` — line == `"uciok"`
+- `isReadyOk(line)` — line == `"readyok"`
+- `isBestMove(line)` — line starts with `"bestmove"`
+- `isInfo(line)` — line starts with `"info"` and contains `depth` and `score`
