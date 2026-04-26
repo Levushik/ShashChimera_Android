@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Chess crown / king symbol in gold -->
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M54,22 L42,38 L30,28 L36,52 L72,52 L78,28 L66,38 Z" />
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M32,54 L76,54 L74,72 L34,72 Z" />
+    <path
+        android:fillColor="#FFD700"
+        android:pathData="M30,72 L78,72 L78,78 L30,78 Z" />
+</vector>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@color/background_dark">
+
+    <EditText
+        android:id="@+id/etFen"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="FEN position"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_secondary"
+        android:inputType="text"
+        android:paddingBottom="8dp" />
+
+    <Button
+        android:id="@+id/btnAsk"
+        style="@style/Widget.Material3.Button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ask Oracle"
+        android:layout_marginBottom="8dp" />
+
+    <ProgressBar
+        android:id="@+id/progressOracle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:visibility="gone" />
+
+    <com.chessroyale.ui.game.ChessBoardView
+        android:id="@+id/chessBoardView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Scores -->
+    <TextView
+        android:id="@+id/tvAlexScore"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/gold_primary"
+        android:textSize="15sp"
+        android:paddingTop="8dp"
+        android:text="" />
+
+    <TextView
+        android:id="@+id/tvShashScore"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/arena_bullet"
+        android:textSize="15sp"
+        android:text="" />
+
+    <TextView
+        android:id="@+id/tvBestMove"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/eval_excellent"
+        android:textSize="14sp"
+        android:text="" />
+
+    <!-- Verdict -->
+    <TextView
+        android:id="@+id/tvVerdict"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        android:paddingTop="4dp"
+        android:text="" />
+
+</LinearLayout>

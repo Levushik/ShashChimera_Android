@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chess Royale dark theme (Material 3) -->
+    <style name="Theme.ChessRoyale" parent="Theme.Material3.Dark.NoActionBar">
+        <!-- Primary: золотисто-жёлтый (Clash Royale accent) -->
+        <item name="colorPrimary">@color/cr_gold</item>
+        <item name="colorOnPrimary">@color/cr_dark_bg</item>
+        <item name="colorPrimaryContainer">@color/cr_gold_dark</item>
+        <item name="colorOnPrimaryContainer">@color/cr_text_primary</item>
+
+        <!-- Secondary: синевато-фиолетовый -->
+        <item name="colorSecondary">@color/cr_purple</item>
+        <item name="colorOnSecondary">@color/cr_text_primary</item>
+
+        <!-- Background: тёмный -->
+        <item name="colorSurface">@color/cr_surface</item>
+        <item name="colorOnSurface">@color/cr_text_primary</item>
+        <item name="android:colorBackground">@color/cr_dark_bg</item>
+
+        <!-- Bottom Navigation -->
+        <item name="bottomNavigationStyle">@style/BottomNavStyle</item>
+    </style>
+
+    <style name="BottomNavStyle" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@color/cr_surface</item>
+        <item name="itemIconTint">@color/bottom_nav_colors</item>
+        <item name="itemTextColor">@color/bottom_nav_colors</item>
+    </style>
+</resources>

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/gameSetupFragment">
+
+    <!-- ── Play tab ── -->
+    <fragment
+        android:id="@+id/gameSetupFragment"
+        android:name="com.chessroyale.ui.game.GameSetupFragment"
+        android:label="Play">
+        <action
+            android:id="@+id/action_setup_to_game"
+            app:destination="@id/gameFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/gameFragment"
+        android:name="com.chessroyale.ui.game.GameFragment"
+        android:label="Game">
+        <action
+            android:id="@+id/action_game_to_result"
+            app:destination="@id/resultFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/resultFragment"
+        android:name="com.chessroyale.ui.game.ResultFragment"
+        android:label="Result">
+        <action
+            android:id="@+id/action_result_to_setup"
+            app:destination="@id/gameSetupFragment"
+            app:popUpTo="@id/gameSetupFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_result_to_review"
+            app:destination="@id/reviewFragment" />
+    </fragment>
+
+    <!-- ── Analysis tab ── -->
+    <fragment
+        android:id="@+id/analysisFragment"
+        android:name="com.chessroyale.ui.analysis.AnalysisFragment"
+        android:label="Analysis">
+        <action
+            android:id="@+id/action_analysis_to_crosseval"
+            app:destination="@id/crossEvalFragment" />
+        <action
+            android:id="@+id/action_analysis_to_import"
+            app:destination="@id/importFragment" />
+        <action
+            android:id="@+id/action_analysis_to_oracle"
+            app:destination="@id/oracleFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/crossEvalFragment"
+        android:name="com.chessroyale.ui.analysis.CrossEvalFragment"
+        android:label="Cross Eval" />
+
+    <fragment
+        android:id="@+id/importFragment"
+        android:name="com.chessroyale.ui.analysis.ImportFragment"
+        android:label="Import Game" />
+
+    <fragment
+        android:id="@+id/oracleFragment"
+        android:name="com.chessroyale.ui.analysis.OracleFragment"
+        android:label="AI Oracle" />
+
+    <!-- ── Sensei tab ── -->
+    <fragment
+        android:id="@+id/senseiHomeFragment"
+        android:name="com.chessroyale.ui.sensei.SenseiHomeFragment"
+        android:label="Sensei">
+        <action
+            android:id="@+id/action_sensei_to_review"
+            app:destination="@id/reviewFragment" />
+        <action
+            android:id="@+id/action_sensei_to_training"
+            app:destination="@id/trainingFragment" />
+        <action
+            android:id="@+id/action_sensei_to_opening"
+            app:destination="@id/openingTrainerFragment" />
+        <action
+            android:id="@+id/action_sensei_to_guided"
+            app:destination="@id/guidedGameFragment" />
+        <action
+            android:id="@+id/action_sensei_to_radar"
+            app:destination="@id/radarFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/reviewFragment"
+        android:name="com.chessroyale.ui.sensei.ReviewFragment"
+        android:label="Game Review" />
+    <fragment android:id="@+id/trainingFragment"
+        android:name="com.chessroyale.ui.sensei.TrainingFragment"
+        android:label="Training" />
+    <fragment android:id="@+id/openingTrainerFragment"
+        android:name="com.chessroyale.ui.sensei.OpeningTrainerFragment"
+        android:label="Opening Trainer" />
+    <fragment android:id="@+id/guidedGameFragment"
+        android:name="com.chessroyale.ui.sensei.GuidedGameFragment"
+        android:label="Guided Game" />
+    <fragment android:id="@+id/radarFragment"
+        android:name="com.chessroyale.ui.sensei.RadarFragment"
+        android:label="Student Profile" />
+
+    <!-- ── Puzzles tab ── -->
+    <fragment
+        android:id="@+id/puzzleHomeFragment"
+        android:name="com.chessroyale.ui.puzzles.PuzzleHomeFragment"
+        android:label="Puzzles">
+        <action
+            android:id="@+id/action_puzzles_to_daily"
+            app:destination="@id/dailyChallengeFragment" />
+        <action
+            android:id="@+id/action_puzzles_to_solver"
+            app:destination="@id/puzzleSolverFragment" />
+        <action
+            android:id="@+id/action_puzzles_to_arenas"
+            app:destination="@id/arenasFragment" />
+        <action
+            android:id="@+id/action_puzzles_to_achievements"
+            app:destination="@id/achievementsFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/dailyChallengeFragment"
+        android:name="com.chessroyale.ui.puzzles.DailyChallengeFragment"
+        android:label="Daily Challenge" />
+    <fragment android:id="@+id/puzzleSolverFragment"
+        android:name="com.chessroyale.ui.puzzles.PuzzleSolverFragment"
+        android:label="Puzzle" />
+    <fragment android:id="@+id/arenasFragment"
+        android:name="com.chessroyale.ui.puzzles.ArenasFragment"
+        android:label="Arenas" />
+    <fragment android:id="@+id/achievementsFragment"
+        android:name="com.chessroyale.ui.puzzles.AchievementsFragment"
+        android:label="Achievements" />
+
+    <!-- ── Profile tab ── -->
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.chessroyale.ui.profile.ProfileFragment"
+        android:label="Profile" />
+
+</navigation>

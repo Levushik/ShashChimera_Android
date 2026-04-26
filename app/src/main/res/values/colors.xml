@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chess Royale palette (dark theme) -->
+    <color name="cr_dark_bg">#0D0F14</color>
+    <color name="cr_surface">#1A1D24</color>
+    <color name="cr_surface_variant">#252830</color>
+    <color name="cr_gold">#FFD700</color>
+    <color name="cr_gold_dark">#B8960A</color>
+    <color name="cr_purple">#7B68EE</color>
+    <color name="cr_text_primary">#F0F0F0</color>
+    <color name="cr_text_secondary">#9098A8</color>
+
+    <!-- Evaluation colors -->
+    <color name="eval_excellent">#4CAF50</color>
+    <color name="eval_good">#8BC34A</color>
+    <color name="eval_acceptable">#FFC107</color>
+    <color name="eval_inaccuracy">#FF9800</color>
+    <color name="eval_mistake">#F44336</color>
+
+    <!-- Arena colors -->
+    <color name="arena_bronze">#CD7F32</color>
+    <color name="arena_silver">#C0C0C0</color>
+    <color name="arena_gold">#FFD700</color>
+    <color name="arena_platinum">#E5E4E2</color>
+    <color name="arena_diamond">#B9F2FF</color>
+    <color name="arena_champion">#FF4081</color>
+    <color name="arena_bullet">#FF5252</color>
+
+    <!-- Aliases for layouts -->
+    <color name="background_dark">@color/cr_dark_bg</color>
+    <color name="gold_primary">@color/cr_gold</color>
+    <color name="text_primary">@color/cr_text_primary</color>
+    <color name="text_secondary">@color/cr_text_secondary</color>
+</resources>

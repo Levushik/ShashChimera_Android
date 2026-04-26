@@ -1,0 +1,146 @@
+[
+    {
+        "merged": "com.chessroyale.app-debug-52:/mipmap-hdpi_ic_launcher_round.png.flat",
+        "source": "com.chessroyale.app-main-54:/mipmap-hdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/layout_fragment_arenas.xml.flat",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_arenas.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/menu_bottom_nav_menu.xml.flat",
+        "source": "com.chessroyale.app-main-54:/menu/bottom_nav_menu.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/layout_fragment_review.xml.flat",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_review.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/layout_fragment_puzzle_home.xml.flat",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_puzzle_home.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/mipmap-xhdpi_ic_launcher_round.png.flat",
+        "source": "com.chessroyale.app-main-54:/mipmap-xhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/layout_fragment_result.xml.flat",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_result.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/layout_fragment_profile.xml.flat",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_profile.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "com.chessroyale.app-main-54:/mipmap-xxxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/mipmap-xxxhdpi_ic_launcher_round.png.flat",
+        "source": "com.chessroyale.app-main-54:/mipmap-xxxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/mipmap-xxhdpi_ic_launcher_round.png.flat",
+        "source": "com.chessroyale.app-main-54:/mipmap-xxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.chessroyale.app-main-54:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "com.chessroyale.app-main-54:/mipmap-xxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/layout_fragment_import.xml.flat",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_import.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/layout_fragment_game_setup.xml.flat",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_game_setup.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/layout_fragment_opening_trainer.xml.flat",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_opening_trainer.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/layout_fragment_analysis.xml.flat",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_analysis.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/layout_fragment_daily_challenge.xml.flat",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_daily_challenge.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/layout_fragment_training.xml.flat",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_training.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/layout_fragment_sensei_home.xml.flat",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_sensei_home.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/layout_activity_main.xml.flat",
+        "source": "com.chessroyale.app-main-54:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/layout_fragment_guided_game.xml.flat",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_guided_game.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/layout_fragment_achievements.xml.flat",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_achievements.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/color_bottom_nav_colors.xml.flat",
+        "source": "com.chessroyale.app-main-54:/color/bottom_nav_colors.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/mipmap-mdpi_ic_launcher_round.png.flat",
+        "source": "com.chessroyale.app-main-54:/mipmap-mdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/layout_fragment_game.xml.flat",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_game.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.chessroyale.app-main-54:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/layout_fragment_cross_eval.xml.flat",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_cross_eval.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "com.chessroyale.app-main-54:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/layout_fragment_oracle.xml.flat",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_oracle.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/layout_fragment_puzzle_solver.xml.flat",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_puzzle_solver.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.chessroyale.app-main-54:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "com.chessroyale.app-main-54:/mipmap-xhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "com.chessroyale.app-main-54:/mipmap-mdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.chessroyale.app-main-54:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-debug-52:/layout_fragment_radar.xml.flat",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_radar.xml"
+    }
+]

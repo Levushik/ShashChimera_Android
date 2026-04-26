@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/gameSetupFragment"
+        android:icon="@android:drawable/ic_menu_compass"
+        android:title="@string/tab_play" />
+    <item android:id="@+id/analysisFragment"
+        android:icon="@android:drawable/ic_menu_zoom"
+        android:title="@string/tab_analysis" />
+    <item android:id="@+id/senseiHomeFragment"
+        android:icon="@android:drawable/ic_menu_help"
+        android:title="@string/tab_sensei" />
+    <item android:id="@+id/arenasFragment"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:title="@string/tab_puzzles" />
+    <item android:id="@+id/profileFragment"
+        android:icon="@android:drawable/ic_menu_myplaces"
+        android:title="@string/tab_profile" />
+</menu>

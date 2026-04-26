@@ -1,0 +1,82 @@
+[
+    {
+        "merged": "com.chessroyale.app-mergeDebugResources-51:/layout/fragment_opening_trainer.xml",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_opening_trainer.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-mergeDebugResources-51:/layout/fragment_daily_challenge.xml",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_daily_challenge.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-mergeDebugResources-51:/layout/fragment_review.xml",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_review.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-mergeDebugResources-51:/layout/fragment_oracle.xml",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_oracle.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-mergeDebugResources-51:/layout/fragment_profile.xml",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_profile.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-mergeDebugResources-51:/layout/fragment_game.xml",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_game.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-mergeDebugResources-51:/layout/fragment_guided_game.xml",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_guided_game.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-mergeDebugResources-51:/layout/fragment_training.xml",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_training.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-mergeDebugResources-51:/layout/fragment_cross_eval.xml",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_cross_eval.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-mergeDebugResources-51:/layout/fragment_arenas.xml",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_arenas.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-mergeDebugResources-51:/layout/fragment_puzzle_home.xml",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_puzzle_home.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-mergeDebugResources-51:/layout/fragment_achievements.xml",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_achievements.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-mergeDebugResources-51:/layout/fragment_sensei_home.xml",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_sensei_home.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-mergeDebugResources-51:/layout/fragment_import.xml",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_import.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-mergeDebugResources-51:/layout/fragment_analysis.xml",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_analysis.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-mergeDebugResources-51:/layout/fragment_radar.xml",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_radar.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-mergeDebugResources-51:/layout/fragment_puzzle_solver.xml",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_puzzle_solver.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-mergeDebugResources-51:/layout/fragment_game_setup.xml",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_game_setup.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-mergeDebugResources-51:/layout/fragment_result.xml",
+        "source": "com.chessroyale.app-main-54:/layout/fragment_result.xml"
+    },
+    {
+        "merged": "com.chessroyale.app-mergeDebugResources-51:/layout/activity_main.xml",
+        "source": "com.chessroyale.app-main-54:/layout/activity_main.xml"
+    }
+]
